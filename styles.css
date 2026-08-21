@@ -18,6 +18,7 @@
   --seal:       #C29A4E;
   --seal-dim:   #8E713A;
   --security:   #45A895;
+  --stamp:      #9C3F3F; /* registrar's ink-stamp red — used sparingly */
   --ink-text:   #1C2431;
   --paper-text: #2C2A22;
   --muted:      #96A2B8;
@@ -326,6 +327,61 @@ section{ position:relative; z-index:1; padding:120px 0; }
   font-family:var(--f-mono); font-size:0.74rem; color:var(--muted-warm);
   padding-top:14px; margin-top:6px; border-top:1px dashed var(--paper-line);
 }
+
+/* ============================================================
+   CORE COMPETENCIES — numbered clause cards (policy-document feel)
+   ============================================================ */
+.competency-grid{
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:22px;
+}
+.competency-card{
+  padding:30px 28px; border-radius:3px;
+  border:1px solid rgba(198,170,110,0.18);
+  background:linear-gradient(180deg, rgba(198,170,110,0.05), transparent);
+  transition:border-color 0.25s ease, transform 0.25s ease;
+}
+.competency-card:hover{ border-color:rgba(198,170,110,0.4); transform:translateY(-3px); }
+.comp-num{
+  font-family:var(--f-mono); font-size:0.78rem; color:var(--seal);
+  letter-spacing:0.05em; margin-bottom:16px; display:block;
+}
+.competency-card h3{
+  font-family:var(--f-display); font-weight:600; color:#F4EEDE;
+  font-size:1.15rem; margin-bottom:10px; line-height:1.3;
+}
+.competency-card p{ color:var(--muted); font-size:0.92rem; }
+
+/* ============================================================
+   SELECTED INITIATIVES — timeline with tag pills
+   ============================================================ */
+.tag-row{ display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+.tag-pill{
+  font-family:var(--f-mono); font-size:0.68rem; letter-spacing:0.06em; text-transform:uppercase;
+  padding:5px 12px; border-radius:14px; border:1px solid rgba(69,168,149,0.4); color:var(--security);
+}
+.t-item .desc{ font-size:0.94rem; color:var(--muted); max-width:640px; }
+
+/* ============================================================
+   SKILLS — proficiency bars
+   ============================================================ */
+.skills-bar-grid{
+  display:grid; grid-template-columns:1fr 1fr; gap:0 56px;
+}
+.skill-bar-item{ padding:18px 0; border-bottom:1px solid rgba(198,170,110,0.12); }
+.skill-bar-head{
+  display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px;
+}
+.skill-bar-head .name{ font-size:0.95rem; color:#EFE7D3; font-weight:500; }
+.skill-bar-head .pct{ font-family:var(--f-mono); font-size:0.82rem; color:var(--seal); }
+.skill-bar-track{
+  height:6px; border-radius:4px; background:rgba(198,170,110,0.12); overflow:hidden;
+}
+.skill-bar-fill{
+  height:100%; width:0%; border-radius:4px;
+  background:linear-gradient(90deg, var(--stamp), var(--seal));
+  transition:width 1.1s cubic-bezier(.2,.8,.2,1);
+}
+@media (max-width:700px){ .skills-bar-grid{ grid-template-columns:1fr; } }
 
 /* ============================================================
    EDUCATION — result-slip styled cards
