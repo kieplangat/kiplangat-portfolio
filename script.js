@@ -53,3 +53,22 @@ if ('IntersectionObserver' in window) {
 } else {
   revealEls.forEach(el => el.classList.add('in'));
 }
+
+// Skill proficiency bars — fill in when scrolled into view
+const skillBars = document.querySelectorAll('.skill-bar-fill');
+if ('IntersectionObserver' in window) {
+  const barIo = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const target = entry.target.dataset.w || 0;
+        entry.target.style.width = target + '%';
+        barIo.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  skillBars.forEach(bar => barIo.observe(bar));
+  // Safety net, matching the .reveal fallback above
+  setTimeout(() => skillBars.forEach(bar => { bar.style.width = (bar.dataset.w || 0) + '%'; }), 3000);
+} else {
+  skillBars.forEach(bar => { bar.style.width = (bar.dataset.w || 0) + '%'; });
+}
